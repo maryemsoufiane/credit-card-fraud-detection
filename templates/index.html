@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="image-container" id="image-clique" title="Click to show / hide the form"></div>
+        <div class="form-container" id="form-container">
+            <h1>Credit Card Fraud Detection</h1>
+            <form id="predictionForm" data-n-features="{{ n_features }}">
+                <label for="features">
+                    Enter {{ n_features }} comma-separated values: {{ features[0] }} … {{ features[-2] }}, {{ features[-1] }}
+                </label>
+                <textarea id="features" name="features" rows="4" required
+                          placeholder="-1.36, -0.07, 2.54, ... , 149.62"></textarea>
+                <div class="samples">
+                    <button type="button" class="secondary" data-sample="legitimate">Load legitimate example</button>
+                    <button type="button" class="secondary" data-sample="fraud">Load fraud example</button>
+                </div>
+                <button type="submit">Predict</button>
+            </form>
+            <div class="result" id="result" aria-live="polite"></div>
+        </div>
+    </div>
+</body>
+</html>

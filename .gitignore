@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+creditcard.csv
+*.csv
+get-pip.py
+.claude/
+model/*.joblib
+model/metadata.json
